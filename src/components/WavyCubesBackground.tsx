@@ -372,20 +372,22 @@ export default function WavyCubesBackground({ params }: WavyCubesBackgroundProps
           tempC2.setHSL(0.48 + timeShift * 0.05, 0.95, 0.50);
           break;
         case 'energia':
-          tempC1.setHSL(0.44 + timeShift * 0.05, 0.90, 0.22);
-          tempC2.setHSL(0.53 + timeShift * 0.05, 1.00, 0.52);
+          // Low height: Deep dark slate-teal/navy base (lightness 8%)
+          tempC1.setHSL(0.58 + timeShift * 0.04, 0.80, 0.08);
+          // High height: Hyper-vivid Emerald-Cyan gradient (lightness 56%, saturation 100%)
+          tempC2.setHSL(0.44 + timeShift * 0.04, 1.00, 0.56);
           break;
         case 'energia_ia':
-          tempC1.setHSL(0.72 + timeShift * 0.06, 0.90, 0.26);
-          tempC2.setHSL(0.46 + timeShift * 0.04, 1.00, 0.54);
+          tempC1.setHSL(0.72 + timeShift * 0.06, 0.85, 0.10);
+          tempC2.setHSL(0.46 + timeShift * 0.04, 1.00, 0.58);
           break;
         case 'solar':
-          tempC1.setHSL(0.09 + timeShift * 0.04, 1.00, 0.32);
-          tempC2.setHSL(0.44 + timeShift * 0.04, 0.95, 0.54);
+          tempC1.setHSL(0.08 + timeShift * 0.04, 0.90, 0.10);
+          tempC2.setHSL(0.44 + timeShift * 0.04, 1.00, 0.56);
           break;
         case 'smart_grid':
-          tempC1.setHSL(0.62 + timeShift * 0.05, 0.95, 0.25);
-          tempC2.setHSL(0.52 + timeShift * 0.05, 1.00, 0.58);
+          tempC1.setHSL(0.64 + timeShift * 0.05, 0.90, 0.09);
+          tempC2.setHSL(0.50 + timeShift * 0.05, 1.00, 0.60);
           break;
         case 'eco_efficiency':
           tempC1.setHSL(0.38 + timeShift * 0.03, 0.90, 0.20);
@@ -534,12 +536,12 @@ export default function WavyCubesBackground({ params }: WavyCubesBackgroundProps
         pointLight2.intensity = 1.5;
         particlesMaterial.map = sparkTextureLight;
       } else {
-        ambientLight.intensity = 0.4;
-        dirLight.intensity = 1.2;
-        pointLight1.color.setHex(0xec4899);
-        pointLight2.color.setHex(0x06b6d4);
-        pointLight1.intensity = isMobile ? 2.0 : 3.0;
-        pointLight2.intensity = isMobile ? 2.0 : 3.0;
+        ambientLight.intensity = 0.35;
+        dirLight.intensity = 1.3;
+        pointLight1.color.setHex(0x10b981); // Emerald Green specular
+        pointLight2.color.setHex(0x06b6d4); // Electric Cyan specular
+        pointLight1.intensity = isMobile ? 2.5 : 4.0;
+        pointLight2.intensity = isMobile ? 2.5 : 4.0;
         particlesMaterial.map = sparkTextureDark;
       }
 
@@ -660,9 +662,11 @@ export default function WavyCubesBackground({ params }: WavyCubesBackgroundProps
         dummyMatrix.updateMatrix();
         instancedMesh.setMatrixAt(i, dummyMatrix.matrix);
 
-        // Update 3D instance color
-        const maxHeightEstimate = safeAmplitude * 1.5 + 2.5;
-        const heightRatio = THREE.MathUtils.clamp((finalHeight - 0.1) / maxHeightEstimate, 0, 1);
+        // Update 3D instance color with normalized height range and power curve for high contrast
+        const minHeightEstimate = 0.1;
+        const maxHeightEstimate = Math.max(1.8, safeAmplitude * 1.15 + 0.6);
+        const rawRatio = THREE.MathUtils.clamp((finalHeight - minHeightEstimate) / (maxHeightEstimate - minHeightEstimate), 0, 1);
+        const heightRatio = Math.pow(rawRatio, 0.65); // Boost contrast so rising cubes pop visually
         
         const instColor = getThemeColors(themeName, heightRatio, timeShift, maxRippleColorFactor, activeRippleHue);
         instancedMesh.setColorAt(i, instColor);

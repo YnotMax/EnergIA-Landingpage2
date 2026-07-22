@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Sliders, 
   RotateCcw, 
@@ -52,15 +52,15 @@ const PRESETS: Record<string, { name: string; desc: string; icon: string; params
       gridSize: 36,
       speed: 1.3,
       frequency: 0.15,
-      amplitude: 2.0,
+      amplitude: 2.2,
       spacing: 1.1,
       themeName: 'energia',
       interaction: 'ripple',
       cameraType: 'orthographic',
       wireframe: false,
       cubeShape: 'box',
-      metalness: 0.75,
-      roughness: 0.15,
+      metalness: 0.55,
+      roughness: 0.20,
       colorShift: false,
       sparks: true
     }
@@ -178,13 +178,21 @@ const PRESETS: Record<string, { name: string; desc: string; icon: string; params
  */
 export default function App() {
   // 3D Wave parameters state
-  const [params, setParams] = useState<WaveParams>(PRESETS.energia_light.params);
-  const [activePreset, setActivePreset] = useState<string>('energia_light');
+  const [params, setParams] = useState<WaveParams>(PRESETS.energia_smart.params);
+  const [activePreset, setActivePreset] = useState<string>('energia_smart');
   
   // Navigation & Control Panel state
   const [activeTab, setActiveTab] = useState<'tweak' | 'presets'>('tweak');
-  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [isPanelOpen, setIsPanelOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [theme]);
 
   // Helper to update individual 3D parameters
   const updateParam = <K extends keyof WaveParams>(key: K, value: WaveParams[K]) => {
@@ -204,9 +212,9 @@ export default function App() {
     }
   };
 
-  // Reset to default light mode preset
+  // Reset to default dark mode preset
   const handleReset = () => {
-    applyPreset('energia_light');
+    applyPreset('energia_smart');
   };
 
   // Toggle between Light and Dark mode
@@ -219,20 +227,13 @@ export default function App() {
   };
 
   return (
-    <div className={`w-full min-h-screen font-sans select-none transition-colors duration-500 overflow-x-hidden ${
-      theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
+    <div className={`w-full min-h-screen font-sans transition-colors duration-500 overflow-x-hidden ${
+      theme === 'dark' ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
     }`}>
       
-      {/* SECTION 1: HERO SECTION WITH 3D CANVAS & LEFT-ALIGNED INSCRIPTIONS */}
-      <section className="relative w-full h-screen overflow-hidden flex flex-col justify-between">
-        
-        {/* 3D WebGL Canvas Layer - Strictly contained inside Hero */}
-        <div className="absolute inset-0 z-0 pointer-events-auto">
-          <WavyCubesBackground params={params} />
-        </div>
-
-        {/* Top Header Navigation Bar */}
-        <header className="relative z-20 w-full max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+      {/* Top Header Navigation Bar - Fixed on Scroll */}
+      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-slate-950/30 dark:bg-slate-950/50 backdrop-blur-md border-b border-white/10 dark:border-slate-800/30 transition-all duration-300">
+        <div className="max-w-7xl mx-auto px-6 py-3.5 sm:py-4 flex items-center justify-between">
           
           {/* Logo Brand: EnergIA · Smart Meter */}
           <div className="flex items-center gap-2">
@@ -244,7 +245,7 @@ export default function App() {
                 <span className="text-xl font-black tracking-tight bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 bg-clip-text text-transparent">
                   EnergIA
                 </span>
-                <span className="text-xs font-extrabold text-slate-900 dark:text-slate-100 bg-white/95 dark:bg-slate-900/95 px-2.5 py-1 rounded-lg border border-slate-300/90 dark:border-slate-700/90 backdrop-blur-md shadow-md hidden sm:inline-block">
+                <span className="text-xs font-extrabold text-slate-100 bg-slate-900/90 px-2.5 py-1 rounded-lg border border-slate-700/80 backdrop-blur-md shadow-md hidden sm:inline-block">
                   Smart Meter
                 </span>
               </div>
@@ -255,12 +256,12 @@ export default function App() {
           <nav className="flex items-center gap-3 sm:gap-4">
             
             {/* Nav links capsule for max legibility */}
-            <div className="hidden md:flex items-center gap-5 px-4 py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-slate-300/90 dark:border-slate-700/90 backdrop-blur-md shadow-md text-xs sm:text-sm font-extrabold text-slate-900 dark:text-slate-100">
-              <a href="#" className="hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors">
+            <div className="hidden md:flex items-center gap-5 px-4 py-2 rounded-2xl bg-slate-900/80 border border-slate-700/80 backdrop-blur-md shadow-md text-xs sm:text-sm font-extrabold text-slate-100">
+              <a href="#" className="hover:text-emerald-400 transition-colors">
                 Início
               </a>
-              <span className="text-slate-400 dark:text-slate-600">•</span>
-              <a href="#cadastro" className="hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors">
+              <span className="text-slate-600">•</span>
+              <a href="#cadastre-se" className="hover:text-emerald-400 transition-colors">
                 Cadastre-se
               </a>
             </div>
@@ -279,7 +280,7 @@ export default function App() {
               className={`p-2 sm:px-3 sm:py-2 rounded-xl border backdrop-blur-md transition-all flex items-center gap-2 text-xs font-bold shadow-sm cursor-pointer ${
                 theme === 'dark' 
                   ? 'bg-slate-900/80 border-slate-800 text-amber-400 hover:bg-slate-800' 
-                  : 'bg-white/90 border-slate-200 text-slate-700 hover:bg-white'
+                  : 'bg-slate-900/80 border-slate-700 text-amber-400 hover:bg-slate-800'
               }`}
               title={theme === 'dark' ? 'Mudar para Modo Claro' : 'Mudar para Modo Escuro'}
             >
@@ -293,9 +294,7 @@ export default function App() {
               className={`p-2 sm:px-3.5 sm:py-2 rounded-xl border backdrop-blur-md transition-all flex items-center gap-1.5 text-xs font-bold shadow-sm cursor-pointer ${
                 isPanelOpen
                   ? 'bg-emerald-500 text-slate-950 border-emerald-400'
-                  : theme === 'dark'
-                    ? 'bg-slate-900/90 border-slate-800 text-slate-200 hover:bg-slate-800'
-                    : 'bg-white/90 border-slate-200 text-slate-800 hover:bg-white'
+                  : 'bg-slate-900/90 border-slate-700 text-slate-200 hover:bg-slate-800'
               }`}
               title="Ajustar parâmetros 3D"
             >
@@ -304,7 +303,16 @@ export default function App() {
             </button>
           </nav>
 
-        </header>
+        </div>
+      </header>
+
+      {/* SECTION 1: HERO SECTION WITH 3D CANVAS & LEFT-ALIGNED INSCRIPTIONS */}
+      <section className="relative w-full h-screen min-h-[640px] overflow-hidden flex flex-col justify-between pt-20 pb-8 sm:pb-12">
+        
+        {/* 3D WebGL Canvas Layer - Strictly contained inside Hero */}
+        <div className="absolute inset-0 z-0 pointer-events-auto">
+          <WavyCubesBackground params={params} />
+        </div>
 
         {/* HERO MAIN CONTENT - SHIFTED TO THE LEFT */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 flex-1 flex flex-col justify-center items-start text-left my-auto pointer-events-none">
@@ -1020,7 +1028,7 @@ export default function App() {
               </h2>
 
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-                Interaja naturally com a nossa IA por mensagem ou acesse análises completas e gráficos detalhados no Dashboard.
+                Interaja naturalmente com a nossa IA por mensagem ou acesse análises completas e gráficos detalhados no Dashboard.
               </p>
             </div>
 
