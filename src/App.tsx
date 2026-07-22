@@ -237,7 +237,7 @@ export default function App() {
           
           {/* Logo Brand: EnergIA · Smart Meter */}
           <div className="flex items-center gap-2">
-            <a href="#" className="flex items-center gap-2.5 group">
+            <a href="https://energiasm.online/" className="flex items-center gap-2.5 group">
               <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
                 <Zap size={20} className="fill-white" />
               </div>
@@ -257,18 +257,18 @@ export default function App() {
             
             {/* Nav links capsule for max legibility */}
             <div className="hidden md:flex items-center gap-5 px-4 py-2 rounded-2xl bg-slate-900/80 border border-slate-700/80 backdrop-blur-md shadow-md text-xs sm:text-sm font-extrabold text-slate-100">
-              <a href="#" className="hover:text-emerald-400 transition-colors">
+              <a href="https://energiasm.online/" className="hover:text-emerald-400 transition-colors">
                 Início
               </a>
               <span className="text-slate-600">•</span>
-              <a href="#cadastre-se" className="hover:text-emerald-400 transition-colors">
+              <a href="https://energiasm.online/accounts/cadastro/" className="hover:text-emerald-400 transition-colors">
                 Cadastre-se
               </a>
             </div>
 
             {/* Login Button (Entrar) */}
             <a
-              href="#login"
+              href="https://energiasm.online/accounts/entrar/"
               className="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-500 to-cyan-500 shadow-md shadow-emerald-500/20 hover:opacity-95 active:scale-95 transition-all"
             >
               Entrar
@@ -343,7 +343,7 @@ export default function App() {
               
               {/* Primary CTA Button */}
               <a
-                href="#cadastre-se"
+                href="https://energiasm.online/accounts/cadastro/"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/35 hover:scale-[1.02] active:scale-95 transition-all duration-200 cursor-pointer text-center"
               >
                 <span>Cadastre-se gratuitamente</span>
@@ -352,7 +352,7 @@ export default function App() {
 
               {/* Secondary CTA Button */}
               <a
-                href="#login"
+                href="https://energiasm.online/accounts/entrar/"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md hover:bg-white dark:hover:bg-slate-800 hover:scale-[1.02] active:scale-95 transition-all duration-200 backdrop-blur-md cursor-pointer text-center"
               >
                 <span>Já tenho conta — Entrar</span>
@@ -360,7 +360,7 @@ export default function App() {
 
               {/* Documentation Link */}
               <a
-                href="#documentacao"
+                href="https://energiasm.online/docs/"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-3.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
               >
                 <BookOpen size={16} />
@@ -1385,7 +1385,7 @@ export default function App() {
                   <div className="absolute inset-0 -m-2 sm:-m-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-400 opacity-70 dark:opacity-85 blur-xl group-hover:opacity-100 group-hover:blur-2xl transition-all duration-500 pointer-events-none" />
 
                   <a
-                    href="#registro"
+                    href="https://energiasm.online/accounts/cadastro/"
                     className="relative z-10 w-full py-4 sm:py-5 px-8 rounded-2xl bg-emerald-500 hover:bg-emerald-600 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-slate-950 font-extrabold text-base sm:text-lg shadow-xl shadow-emerald-500/30 hover:scale-[1.02] active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 cursor-pointer"
                   >
                     <span>Criar minha conta gratuita</span>
