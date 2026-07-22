@@ -1,0 +1,6 @@
+{
+  "name": "Wavy Cubes Hero Background",
+  "description": "3D Wavy Cubes Hero Background canvas using Three.js with interactive controls and dynamic lighting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
