@@ -1,36 +1,63 @@
-# EnergIA - Landing Page
+# ⚡ EnergIA — Landing Page 3D & Design System (Smart Meter IoT)
 
-Esta é a versão em React (Vite + Tailwind CSS + Three.js) da nova Landing Page para o projeto EnergIA.
+Landing Page interativa em **React 19 + TypeScript + Tailwind CSS v4 + Three.js (WebGL) + Motion**, desenvolvida como contribuição voluntária de Front-End, UI/UX e Design System para a plataforma **EnergIA · Smart Meter IoT** (monitoramento inteligente e previsão de consumo elétrico).
 
-## Sobre
+> 🔗 **Acesse em produção:** [energia-psi.vercel.app](https://energia-psi.vercel.app)
 
-Este projeto contém a página inicial (Landing Page) interativa, que inclui um fundo 3D animado usando WebGL (Three.js). A estrutura foi criada para ser performática e visualmente impressionante, superando as limitações visuais de templates estáticos comuns.
+---
 
-## Como integrar com o projeto Django
+## ✨ Principais Destaques Técnicos
 
-Existem algumas abordagens principais para integrar esta página no seu projeto Django:
+- **Hero 3D Interativo em WebGL (`src/components/WavyCubesBackground.tsx`):** Cena 3D animada em tempo real com **Three.js**, parâmetros dinâmicos de ondas/presets e suporte nativo a alternância **Light / Dark Mode**.
+- **Narrativa Orientada a Conversão (`docs/app-storyboard.md`):** Arquitetura visual estruturada nos arquétipos *Mago* (previsibilidade por dados/IA) e *Cuidador* (segurança financeira contra surpresas na fatura):
+  1. **Hero 3D & Proposta de Valor** com Canvas WebGL performático;
+  2. **Prova de Dor & Ticker Tecnológico** (impacto real na conta de luz + stack IoT/IA);
+  3. **Benefícios & Funcionalidades** (`#beneficios` — telemetria em tempo real, forecasting e alertas via WhatsApp);
+  4. **Prova Visual Analítica** (`#prova-visual` — gráficos SVG/gradientes interativos simulando consumo e projeção);
+  5. **Captura / CTA** (`#cadastre-se`).
+- **Design System Documentado (`docs/`):**
+  - [`docs/design-system.md`](./docs/design-system.md) — Tokens tipográficos, paleta Slate/Emerald/Cyan e componentes base.
+  - [`docs/wireframe-blueprint.md`](./docs/wireframe-blueprint.md) — Roteiro estrutural de blocos e especificação do Hero 3D.
+  - [`docs/app-storyboard.md`](./docs/app-storyboard.md) — Jornada narrativa do usuário e diretrizes de comunicação.
 
-### Opção 1: Build de Arquivos Estáticos (Recomendada)
-1. Rode o comando `npm run build` neste repositório.
-2. O Vite irá gerar uma pasta `dist/` contendo o `index.html` e uma pasta `assets/` com os arquivos CSS e JS compilados.
-3. No seu projeto Django:
-   - Copie o conteúdo da pasta `dist/assets/` para a sua pasta `static/` do Django.
-   - Copie o conteúdo do `dist/index.html` e use como base para o seu template (ex: `templates/core/landing.html`), lembrando de ajustar as tags para usarem `{% static '...css/js' %}` do Django.
-4. Dessa forma, você aproveita o HTML e as interações mantendo a estrutura de servir arquivos do Django.
+---
 
-### Opção 2: Integração via Iframe (Mais rápida)
-1. Faça o deploy dessa aplicação React (por exemplo, na Vercel ou Netlify).
-2. Na sua landing page do Django, coloque um `<iframe>` ocupando a tela toda (ou a parte desejada) chamando a URL onde esse projeto React foi hospedado.
-3. Isso evita mexer na estrutura do projeto Django, mas pode dificultar interações entre a página Django e o React.
+## 🛠️ Stack Tecnológica
 
-## Tecnologias Utilizadas
-- **React (Vite)**
-- **Tailwind CSS**
-- **Three.js** (via WebGL) para os cubos animados
-- **Lucide React** (para os ícones)
+- **UI & Estado:** React 19 + TypeScript 5.8
+- **3D & Gráficos:** Three.js (`^0.185`) via WebGL Canvas
+- **Animações:** Motion (`^12`)
+- **Estilização:** Tailwind CSS v4 + Lucide React
+- **Build & Deploy:** Vite 6 + Vercel
 
-## Scripts
+---
 
-- `npm install` - Instala as dependências.
-- `npm run dev` - Roda o projeto localmente na porta 3000.
-- `npm run build` - Gera os arquivos estáticos de produção.
+## 🔗 Como Integrar com o Backend Django (EnergIA Core)
+
+### Opção 1 — Build de Arquivos Estáticos *(Recomendada)*
+1. Gere o bundle otimizado:
+   ```bash
+   npm run build
+   ```
+2. O Vite criará a pasta `dist/` contendo `index.html` e `dist/assets/` (CSS e JS minificados).
+3. No projeto Django:
+   - Copie `dist/assets/` para `static/` do Django;
+   - Utilize `dist/index.html` como base do template (ex.: `templates/core/landing.html`), ajustando as referências para `{% static '...' %}`.
+
+### Opção 2 — Integração Rápida via Deploy Independente
+Hospede na Vercel (`energia-psi.vercel.app`) apontando o domínio principal da landing page e direcionando o botão de login/dashboard para o servidor Django.
+
+---
+
+## 🚀 Como Rodar Localmente
+
+```bash
+# 1. Instalar dependências
+npm install
+
+# 2. Iniciar servidor de desenvolvimento (porta 3000)
+npm run dev
+
+# 3. Gerar build de produção
+npm run build
+```
