@@ -2,7 +2,8 @@
 
 Landing Page interativa em **React 19 + TypeScript + Tailwind CSS v4 + Three.js (WebGL) + Motion**, desenvolvida como contribuição voluntária de Front-End, UI/UX e Design System para a plataforma **EnergIA · Smart Meter IoT** (monitoramento inteligente e previsão de consumo elétrico).
 
-> 🔗 **Acesse em produção:** [energia-psi.vercel.app](https://energia-psi.vercel.app)
+> 🔗 **Acesse em produção:** [energia-psi.vercel.app](https://energia-psi.vercel.app)  
+> 🎨 **Design System vivo (base de decisões do site):** [YnotMax/EnergIA-Design-System](https://github.com/YnotMax/EnergIA-Design-System) · [energ-ia-design-system.vercel.app](https://energ-ia-design-system.vercel.app)
 
 ---
 
